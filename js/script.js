@@ -30,11 +30,9 @@ const units = [
   { cf: "Rio de Janeiro, Maranhão e Florianopolis", codigoArea: "202512004", igreja: "MARANHÃO (SÃO LUÍZ)", endereco: "Av. Central, 22 - Itaguara II, São José de Ribamar - MA, 65110-000" },
   { cf: "Rio de Janeiro, Maranhão e Florianopolis", codigoArea: "202512004", igreja: "BAIXADA FLUMINENSE | SÃO JOÃO DE MERITI", endereco: "Avenida Doutor Rúbens Farrula, 727 - Vila Rosali, São João de Meriti - RJ, 25510-151" },
   { cf: "Rio de Janeiro, Maranhão e Florianopolis", codigoArea: "202512004", igreja: "SÃO PEDRO DA ALDEIA", endereco: "R. Francisco Siqueira de Faria, 11 - Vinhateiro, São Pedro da Aldeia - RJ, 28940-000" },
-  { cf: "Rio de Janeiro, Maranhão e Florianopolis", codigoArea: "202512004", igreja: "TRÊS RIOS", endereco: "R. Pref. Joaquim José Ferreira, 382 - Três Rios - RJ, 25804-020" },
   { cf: "São Paulo", codigoArea: "202512005", igreja: "CAÇAPAVA", endereco: "R. José Germano, 286 - Res. Esperanca, Caçapava - SP, 12285-460" },
   { cf: "São Paulo", codigoArea: "202512005", igreja: "JUNDIAÍ", endereco: "Av. Samuel Martins, 314 - Vila Arens II, Jundiaí - SP, 13202-251" },
-  { cf: "São Paulo", codigoArea: "202512005", igreja: "MARÍLIA", endereco: "Av. Azaléia, 34, Oriente - SP, 17570-000" },
-  { cf: "São Paulo", codigoArea: "202512005", igreja: "SUZANO (PARQUE MARIA HELENA)", endereco: "R. Dr. Ademar Pereira de Barros, 1008 - Parque Maria Helena, Suzano - SP, 08683-147" }
+  { cf: "São Paulo", codigoArea: "202512005", igreja: "MARÍLIA", endereco: "Av. Azaléia, 34, Oriente - SP, 17570-000" }
 ];
 
 function renderUnits() {
