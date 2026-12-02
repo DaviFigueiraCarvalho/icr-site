@@ -1,86 +1,62 @@
-const units = [
-  { cf: "Espirito Santo - Sul", codigoArea: "202512001", igreja: "BREJETUBA", endereco: "R. João Vicente Dias, 2 - Brejetuba, ES, 29630-000" },
-  { cf: "Espirito Santo - Sul", codigoArea: "202512001", igreja: "CAMPOS DOS GOYTACAZES", endereco: "R. Denair Pereira de Carvalho, 26 - Parque Alvorada, Campos dos Goytacazes - RJ, 28083-035" },
-  { cf: "Espirito Santo - Sul", codigoArea: "202512001", igreja: "GUARAPARI", endereco: "Av. Antônio Guimarães, 688 - Itapebussu, Guarapari - ES, 29210-190" },
-  { cf: "Espirito Santo - Sul", codigoArea: "202512001", igreja: "ICONHA", endereco: "R. Vergílio Silva, 444 - Morro do Paraíso, Iconha - ES, 29280-000" },
-  { cf: "Espirito Santo - Sul", codigoArea: "202512001", igreja: "MARATAÍZES", endereco: "R. Aristóteles dos Santos Bahiense, 19 - Alto Lagoa Funda, Marataízes - ES, 29345-000" },
-  { cf: "Espirito Santo - Sul", codigoArea: "202512001", igreja: "MARECHAL FLORIANO", endereco: "R. Thieres Veloso, 124 - JARBINHAS, Mal. Floriano - ES, 29255-000" },
-  { cf: "Espirito Santo - Sul", codigoArea: "202512001", igreja: "PIÚMA", endereco: "R. Manoel Português, 978 - Centro, Piúma - ES, 29285-000" },
-  { cf: "Espirito Santo - Sul", codigoArea: "202512001", igreja: "RIO NOVO DO SUL", endereco: "R. Duque de Caxias, 398 - Santa Madalena, Rio Novo do Sul - ES, 29290-000" },
-  { cf: "Espirito Santo - Sul", codigoArea: "202512001", igreja: "SANTA MARIA DE MARECHAL", endereco: "Dos Ypes, S/n, Centro, Marechal Floriano, ES, 29255-000" },
-  { cf: "Espirito Santo - Norte", codigoArea: "202512002", igreja: "ARACRUZ", endereco: "Melziade Marciano Musso, S/N, De Carli, Aracruz, ES, 29194-035" },
-  { cf: "Espirito Santo - Norte", codigoArea: "202512002", igreja: "BEBEDOUROS - LINHARES", endereco: "Av. Benevenuto Zorzanelli, 794 - Bebedouro, Linhares - ES, 29913-030" },
-  { cf: "Espirito Santo - Norte", codigoArea: "202512002", igreja: "FEU ROSA - SERRA", endereco: "R. Boa Esperança, 8 - Feu Rosa, Serra - ES, 29172-021" },
-  { cf: "Espirito Santo - Norte", codigoArea: "202512002", igreja: "NOVA VENÉCIA", endereco: "R. da Serra, 56 - Municipal, Nova Venécia - ES, 29830-000" },
-  { cf: "Espirito Santo - Norte", codigoArea: "202512002", igreja: "VILA VELHA", endereco: "R. Maranguape, 211 - Glória, Vila Velha - ES, 29122-180" },
-  { cf: "Minas Gerais e Bahia", codigoArea: "202512003", igreja: "BELO HORIZONTE", endereco: "R. Olívia Maria de Jesus, 1580 - Floramar, Belo Horizonte - MG, 31742-036" },
-  { cf: "Minas Gerais e Bahia", codigoArea: "202512003", igreja: "BETIM", endereco: "R. Roraima, 6 - Espírito Santo, Betim - MG, 32671-640" },
-  { cf: "Minas Gerais e Bahia", codigoArea: "202512003", igreja: "CATAGUASES (TAQUARA PRETA)", endereco: "R. Marcolino Silva, 142 - Taquara Preta, Cataguases - MG, 36771-528" },
-  { cf: "Minas Gerais e Bahia", codigoArea: "202512003", igreja: "CONTAGEM (ÁGUA BRANCA)", endereco: "R. Dez, 65 - Jardim Bandeirantes, Contagem - MG, 32371-320" },
-  { cf: "Minas Gerais e Bahia", codigoArea: "202512003", igreja: "ITABIRA (AMAZONAS)", endereco: "Av. Ipiranga, 707 - Novo Amazonas, Itabira - MG, 35900-351" },
-  { cf: "Minas Gerais e Bahia", codigoArea: "202512003", igreja: "JANUÁRIA", endereco: "R. José Antônio do Vale Filho, 100 - Vila Jadete, Januária - MG, 39480-000" },
-  { cf: "Minas Gerais e Bahia", codigoArea: "202512003", igreja: "JOÃO MONLEVADE", endereco: "R. José de Alençar, 252 - Palmares, João Monlevade - MG, 35931-047" },
-  { cf: "Minas Gerais e Bahia", codigoArea: "202512003", igreja: "MURIAÉ", endereco: "R. Santo Antônio, 144 - Sto Antonio, Muriaé - MG, 36881-110" },
-  { cf: "Minas Gerais e Bahia", codigoArea: "202512003", igreja: "NOVA ERA", endereco: "Av. Kenedy, 258, Nova Era - MG, 35920-000" },
-  { cf: "Minas Gerais e Bahia", codigoArea: "202512003", igreja: "SANTA BÁRBARA", endereco: "Rua Norma Pessoa Magalhães, 171 - São Vicente, Santa Bárbara - MG, 35960-000" },
-  { cf: "Minas Gerais e Bahia", codigoArea: "202512003", igreja: "SÃO GONÇALO RIO ABAIXO", endereco: "Pça. Santa Efigênia, 45 - Patrimônio, São Gonçalo do Rio Abaixo - MG, 35935-000" },
-  { cf: "Rio de Janeiro, Maranhão e Florianopolis", codigoArea: "202512004", igreja: "CAMPO GRANDE", endereco: "R. Groselha, 13 - Cosmos, Rio de Janeiro - RJ, 23061-520" },
-  { cf: "Rio de Janeiro, Maranhão e Florianopolis", codigoArea: "202512004", igreja: "FLORIANÓPOLIS", endereco: "R. João Viêira, 63 - Capoeiras, Florianópolis - SC, 88070-210" },
-  { cf: "Rio de Janeiro, Maranhão e Florianopolis", codigoArea: "202512004", igreja: "IGUABA GRANDE", endereco: "Estr. do Arrastão, 209 - Estacao, Iguaba Grande - RJ, 28960-000" },
-  { cf: "Rio de Janeiro, Maranhão e Florianopolis", codigoArea: "202512004", igreja: "MARANHÃO (SÃO LUÍZ)", endereco: "Av. Central, 22 - Itaguara II, São José de Ribamar - MA, 65110-000" },
-  { cf: "Rio de Janeiro, Maranhão e Florianopolis", codigoArea: "202512004", igreja: "BAIXADA FLUMINENSE | SÃO JOÃO DE MERITI", endereco: "Avenida Doutor Rúbens Farrula, 727 - Vila Rosali, São João de Meriti - RJ, 25510-151" },
-  { cf: "Rio de Janeiro, Maranhão e Florianopolis", codigoArea: "202512004", igreja: "SÃO PEDRO DA ALDEIA", endereco: "R. Francisco Siqueira de Faria, 11 - Vinhateiro, São Pedro da Aldeia - RJ, 28940-000" },
-  { cf: "São Paulo", codigoArea: "202512005", igreja: "CAÇAPAVA", endereco: "R. José Germano, 286 - Res. Esperanca, Caçapava - SP, 12285-460" },
-  { cf: "São Paulo", codigoArea: "202512005", igreja: "JUNDIAÍ", endereco: "Av. Samuel Martins, 314 - Vila Arens II, Jundiaí - SP, 13202-251" },
-  { cf: "São Paulo", codigoArea: "202512005", igreja: "MARÍLIA", endereco: "Av. Azaléia, 34, Oriente - SP, 17570-000" }
-];
+const API_URL = "https://api.icravivalista.com.br/api";
 
-function renderUnits() {
+const formatAddress = (a) => {
+  if (!a) return "";
+  const cep = (a.postalCode || "").replace(/^(\d{5})(\d{3})$/, "$1-$2");
+  const street = [a.street, a.number].filter(Boolean).join(", ");
+  const place = [a.city, a.state].filter(Boolean).join(" - ");
+  return [street, a.complement, place, cep].filter(Boolean).join(", ");
+};
+
+async function renderUnits() {
   const unitsGrid = document.getElementById("unitsGrid");
   if (!unitsGrid) return;
 
+  let federations, churches;
+  try {
+    [federations, churches] = await Promise.all([
+      fetch(`${API_URL}/federations?pageQuantity=500`).then((r) => r.json()),
+      fetch(`${API_URL}/churches?pageQuantity=500`).then((r) => r.json()),
+    ]);
+  } catch {
+    unitsGrid.textContent = "Não foi possível carregar as unidades no momento.";
+    return;
+  }
+
   const fragment = document.createDocumentFragment();
-  const groupedByArea = new Map();
 
-  units.forEach((unit) => {
-    const area = unit.cf || "Sem area";
+  federations.forEach((federation) => {
+    const areaUnits = churches
+      .filter((church) => church.federationId === federation.id)
+      .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+    if (!areaUnits.length) return;
 
-    if (!groupedByArea.has(area)) {
-      groupedByArea.set(area, []);
-    }
-
-    groupedByArea.get(area).push(unit);
-  });
-
-  groupedByArea.forEach((areaUnits, area) => {
     const group = document.createElement("section");
-    group.className = "area-group reveal";
+    group.className = "area-group reveal is-visible"; // is-visible: o observer já rodou antes do fetch
 
     const areaTitle = document.createElement("h3");
     areaTitle.className = "area-title";
-    areaTitle.textContent = area;
+    areaTitle.textContent = federation.name;
 
     const areaGrid = document.createElement("div");
     areaGrid.className = "area-grid";
 
-    areaUnits.forEach((unit) => {
-    const card = document.createElement("article");
-    card.className = "unit-card";
+    areaUnits.forEach((church) => {
+      const card = document.createElement("article");
+      card.className = "unit-card";
 
-    const title = document.createElement("h3");
-    title.textContent = unit.igreja;
+      const title = document.createElement("h3");
+      title.textContent = church.name;
 
-    const address = document.createElement("p");
-    address.className = "unit-address";
-    address.textContent = unit.endereco;
+      const address = document.createElement("p");
+      address.className = "unit-address";
+      address.textContent = formatAddress(church.address);
 
-    card.appendChild(title);
-    card.appendChild(address);
+      card.append(title, address);
       areaGrid.appendChild(card);
     });
 
-    group.appendChild(areaTitle);
-    group.appendChild(areaGrid);
+    group.append(areaTitle, areaGrid);
     fragment.appendChild(group);
   });
 
