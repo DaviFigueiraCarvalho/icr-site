@@ -10,7 +10,8 @@ const formatAddress = (a) => {
 
 async function renderUnits() {
   const unitsGrid = document.getElementById("unitsGrid");
-  if (!unitsGrid) return;
+  const integratedGrid = document.getElementById("integratedGrid");
+  if (!unitsGrid || !integratedGrid) return;
 
   let federations, churches;
   try {
@@ -19,13 +20,16 @@ async function renderUnits() {
       fetch(`${API_URL}/churches?pageQuantity=500`).then((r) => r.json()),
     ]);
   } catch {
-    unitsGrid.textContent = "Não foi possível carregar as unidades no momento.";
+    unitsGrid.textContent = "Não foi possível carregar as igrejas no momento.";
     return;
   }
 
+  // A API não distingue o tipo da área; estas são as integradas (as demais são federações).
+  const INTEGRATED = ["ICA", "ICEE", "SEMEAI"];
+  const render = (areas, grid) => {
   const fragment = document.createDocumentFragment();
 
-  federations.forEach((federation) => {
+  areas.forEach((federation) => {
     const areaUnits = churches
       .filter((church) => church.federationId === federation.id)
       .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
@@ -60,7 +64,11 @@ async function renderUnits() {
     fragment.appendChild(group);
   });
 
-  unitsGrid.appendChild(fragment);
+  grid.appendChild(fragment);
+  };
+
+  render(federations.filter((f) => !INTEGRATED.includes(f.name)), unitsGrid);
+  render(federations.filter((f) => INTEGRATED.includes(f.name)), integratedGrid);
 }
 
 function setupThemeToggle() {
