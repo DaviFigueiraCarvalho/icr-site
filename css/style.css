@@ -1003,7 +1003,13 @@ body.modal-open {
   }
 
   .split-media {
-    display: none;
+    padding: 0.6rem;
+  }
+
+  .split-media img {
+    min-height: 0;
+    max-height: 420px;
+    width: 100%;
   }
 
   .mobile-icon {
