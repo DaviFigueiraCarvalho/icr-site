@@ -1,1 +1,7 @@
-[]
+[
+  {
+    "name": "image.png",
+    "src": "../media/eventos/image.png",
+    "type": "image"
+  }
+]
